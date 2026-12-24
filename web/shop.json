@@ -1,0 +1,62 @@
+{
+  "name": "shopshow",
+  "logo": "images/logo.png",
+  "heroImage": "images/hero.jpg",
+  "tagline": "Fresh bread, cakes and snacks, baked every morning.",
+  "story": [
+    "shopshow is a neighbourhood bakery. We bake bread, cakes and snacks fresh every morning and sell them from our counter.",
+    "Cakes can be ordered a day ahead, with a name or message written on top.",
+    "Come in for a fresh loaf, or call us to place an order."
+  ],
+  "address": "12, Main Road, Your Town, Tamil Nadu 600001",
+  "phone": "+91 98765 43210",
+  "whatsapp": "919876543210",
+  "photos": [
+    "images/photo1.jpg",
+    "images/photo2.jpg",
+    "images/photo3.jpg",
+    "images/photo4.jpg",
+    "images/photo5.jpg",
+    "images/photo6.jpg"
+  ],
+  "socialLinks": [
+    {
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/yourshop"
+    },
+    {
+      "platform": "Facebook",
+      "url": "https://www.facebook.com/yourshop"
+    }
+  ],
+  "hours": {
+    "mon": {
+      "open": "08:00",
+      "close": "20:00"
+    },
+    "tue": {
+      "open": "08:00",
+      "close": "20:00"
+    },
+    "wed": {
+      "open": "08:00",
+      "close": "20:00"
+    },
+    "thu": {
+      "open": "08:00",
+      "close": "20:00"
+    },
+    "fri": {
+      "open": "08:00",
+      "close": "20:00"
+    },
+    "sat": {
+      "open": "08:00",
+      "close": "20:00"
+    },
+    "sun": {
+      "open": "08:00",
+      "close": "20:00"
+    }
+  }
+}

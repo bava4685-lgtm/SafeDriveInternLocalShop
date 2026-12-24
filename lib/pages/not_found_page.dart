@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../settings/app_settings.dart';
+
 class NotFoundPage extends StatelessWidget {
   const NotFoundPage({super.key});
 
@@ -16,21 +18,21 @@ class NotFoundPage extends StatelessWidget {
             style: TextStyle(fontSize: 96, fontWeight: FontWeight.w800, height: 1),
           ),
           const SizedBox(height: 16),
-          const Text(
-            'Page not found',
+          Text(
+            context.tr('page_not_found'),
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 40, fontWeight: FontWeight.w700),
+            style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 12),
-          const Text(
-            'The link may be wrong, or the page may have moved.',
+          Text(
+            context.tr('link_wrong'),
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 18),
+            style: const TextStyle(fontSize: 18),
           ),
           const SizedBox(height: 24),
           FilledButton(
             onPressed: () => context.go('/'),
-            child: const Text('Go to home'),
+            child: Text(context.tr('go_home')),
           ),
         ],
       ),

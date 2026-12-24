@@ -1,0 +1,10 @@
+# Security headers, sent with every file.
+# The last line is in REPORT-ONLY mode: it only reports problems in the
+# browser console (F12) and blocks nothing. Test the live site first, then
+# rename it to Content-Security-Policy to enforce it.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.emailjs.com https://www.gstatic.com https://fonts.gstatic.com; frame-src https://www.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'

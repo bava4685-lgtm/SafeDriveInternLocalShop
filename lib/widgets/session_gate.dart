@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../services/session_service.dart';
+import '../settings/app_settings.dart';
 
 /// Wraps the whole app. Shows the "Session timed out" popup on top of the
 /// page while the visitor is idle.
@@ -49,17 +50,17 @@ class _TimeoutPopup extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
-                        'Session timed out',
-                        style: TextStyle(
+                      Text(
+                        context.tr('session_title'),
+                        style: const TextStyle(
                           fontSize: 22,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
                       const SizedBox(height: 8),
-                      const Text(
-                        'You were away for a while. Tap Continue to keep using the website.',
-                        style: TextStyle(fontSize: 16, height: 1.5),
+                      Text(
+                        context.tr('session_body'),
+                        style: const TextStyle(fontSize: 16, height: 1.5),
                       ),
                       const SizedBox(height: 20),
                       Align(
@@ -67,7 +68,7 @@ class _TimeoutPopup extends StatelessWidget {
                         child: FilledButton(
                           autofocus: true,
                           onPressed: sessionService.resume,
-                          child: const Text('Continue'),
+                          child: Text(context.tr('continue')),
                         ),
                       ),
                     ],

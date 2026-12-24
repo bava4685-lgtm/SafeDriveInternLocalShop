@@ -18,11 +18,11 @@ class PhotoPlaceholder extends StatelessWidget {
       aspectRatio: aspectRatio,
       child: Container(
         decoration: BoxDecoration(
-          color: AppTheme.tile,
+          color: context.tileColor,
           borderRadius: BorderRadius.circular(12),
         ),
         alignment: Alignment.center,
-        child: Text(label, style: const TextStyle(color: AppTheme.muted)),
+        child: Text(label, style: TextStyle(color: context.mutedColor)),
       ),
     );
   }

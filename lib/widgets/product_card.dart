@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../models/product.dart';
+import '../settings/app_settings.dart';
 import '../theme/app_theme.dart';
 import 'pill.dart';
+import 'save_button.dart';
 import 'shop_image.dart';
 
 class ProductCard extends StatelessWidget {
@@ -16,7 +18,7 @@ class ProductCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        border: Border.all(color: AppTheme.line),
+        border: Border.all(color: context.lineColor),
         borderRadius: BorderRadius.circular(14),
       ),
       child: Column(
@@ -40,18 +42,14 @@ class ProductCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 4),
-          Text('₹${product.price}', style: const TextStyle(fontSize: 16)),
+          Text('₹${product.priceText}', style: const TextStyle(fontSize: 16)),
           const SizedBox(height: 8),
           Pill(
-            text: product.inStock ? 'In stock' : 'Out of stock',
+            text: context.tr(product.inStock ? 'in_stock' : 'out_stock'),
             muted: !product.inStock,
           ),
           const SizedBox(height: 12),
-          SizedBox(
-            width: double.infinity,
-            // Save does nothing yet. It comes in the wishlist step.
-            child: OutlinedButton(onPressed: () {}, child: const Text('Save')),
-          ),
+          SaveButton(productId: product.id),
         ],
       ),
     );

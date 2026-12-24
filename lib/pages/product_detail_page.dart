@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../data/sample_data.dart';
 import '../models/product.dart';
+import '../services/shop_data.dart';
+import '../settings/app_settings.dart';
 import '../theme/app_theme.dart';
+import '../utils/links.dart';
 import '../widgets/page_container.dart';
 import '../widgets/pill.dart';
+import '../widgets/save_button.dart';
 import '../widgets/shop_image.dart';
 
 class ProductDetailPage extends StatelessWidget {
@@ -15,23 +18,25 @@ class ProductDetailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final product = findProduct(id);
+    final product = context.data.findProduct(id);
     final isNarrow = MediaQuery.of(context).size.width < 800;
 
     if (product == null) {
-      return const PageContainer(
+      return PageContainer(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _BackLink(),
-            SizedBox(height: 24),
-            Text('Product not found', style: AppTheme.sectionTitle),
+            const _BackLink(),
+            const SizedBox(height: 24),
+            Text(context.tr('not_found_product'),
+                style: AppTheme.sectionTitle),
           ],
         ),
       );
     }
 
-    final gallery = _Gallery(product: product);
+    // One photo for each product (the data file has one image field)
+    final photo = ShopImage(url: product.coverImage, label: '[Product photo]');
     final info = _Info(product: product);
 
     return PageContainer(
@@ -41,14 +46,14 @@ class ProductDetailPage extends StatelessWidget {
           const _BackLink(),
           const SizedBox(height: 16),
           if (isNarrow) ...[
-            gallery,
+            photo,
             const SizedBox(height: 24),
             info,
           ] else
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(flex: 13, child: gallery),
+                Expanded(flex: 13, child: photo),
                 const SizedBox(width: 48),
                 Expanded(flex: 10, child: info),
               ],
@@ -70,43 +75,10 @@ class _BackLink extends StatelessWidget {
         minimumSize: const Size(0, 40),
       ),
       onPressed: () => context.go('/products'),
-      child: const Text(
-        'Back to products',
-        style: TextStyle(decoration: TextDecoration.underline),
+      child: Text(
+        context.tr('back_products'),
+        style: const TextStyle(decoration: TextDecoration.underline),
       ),
-    );
-  }
-}
-
-class _Gallery extends StatelessWidget {
-  const _Gallery({required this.product});
-
-  final Product product;
-
-  String? _image(int i) => i < product.images.length ? product.images[i] : null;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        ShopImage(url: _image(0), label: '[Product photo]'),
-        const SizedBox(height: 14),
-        // Small photos. Tapping them to change the big photo comes later.
-        Row(
-          children: [
-            for (var i = 1; i <= 3; i++)
-              Padding(
-                padding: const EdgeInsets.only(right: 12),
-                child: SizedBox(
-                  width: 88,
-                  child: ShopImage(
-                      url: _image(i), label: '[${i + 1}]', aspectRatio: 1),
-                ),
-              ),
-          ],
-        ),
-      ],
     );
   }
 }
@@ -127,11 +99,11 @@ class _Info extends StatelessWidget {
               fontSize: 40, fontWeight: FontWeight.w700, height: 1.15),
         ),
         const SizedBox(height: 14),
-        Text('₹${product.price}',
+        Text('₹${product.priceText}',
             style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w700)),
         const SizedBox(height: 14),
         Pill(
-          text: product.inStock ? 'In stock' : 'Out of stock',
+          text: context.tr(product.inStock ? 'in_stock' : 'out_stock'),
           muted: !product.inStock,
         ),
         const SizedBox(height: 16),
@@ -147,9 +119,14 @@ class _Info extends StatelessWidget {
           spacing: 12,
           runSpacing: 12,
           children: [
-            // Both buttons start working in a later step.
-            FilledButton(onPressed: () {}, child: const Text('Ask on WhatsApp')),
-            OutlinedButton(onPressed: () {}, child: const Text('Save')),
+            FilledButton(
+              onPressed: () => openNewTab(whatsappUri(
+                context.data.shop!.whatsapp,
+                'Hi, I would like to ask about ${product.name}.',
+              )),
+              child: Text(context.tr('ask_whatsapp')),
+            ),
+            SaveButton(productId: product.id, expand: false),
           ],
         ),
       ],

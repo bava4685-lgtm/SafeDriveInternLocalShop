@@ -1,14 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../data/sample_data.dart';
+import '../services/shop_data.dart';
+import '../settings/app_settings.dart';
+import 'data_gate.dart';
+import 'shop_image.dart';
 import 'site_footer.dart';
 
+// (word key, address). The words come from settings/strings.dart
 const _navLinks = [
-  ('Home', '/'),
-  ('About', '/about'),
-  ('Products', '/products'),
-  ('Contact', '/contact'),
+  ('nav_home', '/'),
+  ('nav_about', '/about'),
+  ('nav_products', '/products'),
+  ('nav_contact', '/contact'),
 ];
 
 class AppShell extends StatelessWidget {
@@ -29,7 +33,15 @@ class AppShell extends StatelessWidget {
             : const Row(
                 children: [
                   _Brand(),
-                  Expanded(child: Center(child: _NavLinks())),
+                  Expanded(
+                    child: Center(
+                      // Tamil words are longer, so shrink a little if needed
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: _NavLinks(),
+                      ),
+                    ),
+                  ),
                   _HeaderButtons(),
                 ],
               ),
@@ -43,7 +55,7 @@ class AppShell extends StatelessWidget {
               constraints: BoxConstraints(minHeight: constraints.maxHeight),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [child, const SiteFooter()],
+                children: [DataGate(child: child), const SiteFooter()],
               ),
             ),
           );
@@ -58,9 +70,36 @@ class _Brand extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Text(
-      ShopInfo.name,
-      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+    final shop = context.data.shop;
+    if (shop == null) return const SizedBox.shrink();
+    return InkWell(
+      onTap: () => context.go('/'),
+      borderRadius: BorderRadius.circular(8),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (shop.logo.isNotEmpty) ...[
+            ClipOval(
+              child: Image.network(
+                ShopImage.resolve(shop.logo),
+                width: 36,
+                height: 36,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stack) =>
+                    const SizedBox(width: 36, height: 36),
+              ),
+            ),
+            const SizedBox(width: 10),
+          ],
+          Flexible(
+            child: Text(
+              shop.name,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -76,26 +115,40 @@ class _NavLinks extends StatelessWidget {
         for (final link in _navLinks)
           TextButton(
             onPressed: () => context.go(link.$2),
-            child: Text(link.$1),
+            child: Text(context.tr(link.$1)),
           ),
       ],
     );
   }
 }
 
+/// The language and dark mode buttons.
 class _HeaderButtons extends StatelessWidget {
-  const _HeaderButtons();
+  const _HeaderButtons({this.stacked = false});
+
+  final bool stacked; // true inside the phone menu: one button under the other
 
   @override
   Widget build(BuildContext context) {
-    // Show only for now. Language and dark mode come in a later step.
+    final s = context.settings;
+    final language = OutlinedButton(
+      onPressed: s.toggleLanguage,
+      child: const Text('EN | தமிழ்'),
+    );
+    final mode = OutlinedButton(
+      onPressed: s.toggleDark,
+      child: Text(context.tr(s.isDark ? 'light_mode' : 'dark_mode')),
+    );
+
+    if (stacked) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [language, const SizedBox(height: 10), mode],
+      );
+    }
     return Row(
       mainAxisSize: MainAxisSize.min,
-      children: [
-        OutlinedButton(onPressed: () {}, child: const Text('EN | தமிழ்')),
-        const SizedBox(width: 10),
-        OutlinedButton(onPressed: () {}, child: const Text('Dark mode')),
-      ],
+      children: [language, const SizedBox(width: 10), mode],
     );
   }
 }
@@ -111,7 +164,7 @@ class _MenuDrawer extends StatelessWidget {
           children: [
             for (final link in _navLinks)
               ListTile(
-                title: Text(link.$1),
+                title: Text(context.tr(link.$1)),
                 onTap: () {
                   Navigator.pop(context); // close the menu
                   context.go(link.$2);
@@ -120,7 +173,7 @@ class _MenuDrawer extends StatelessWidget {
             const Divider(),
             const Padding(
               padding: EdgeInsets.all(16),
-              child: _HeaderButtons(),
+              child: _HeaderButtons(stacked: true),
             ),
           ],
         ),

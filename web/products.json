@@ -1,0 +1,218 @@
+[
+  {
+    "id": 1,
+    "name": "Chocolate Cake (500 g)",
+    "category": "Cakes",
+    "price": 550,
+    "image": "images/p01.jpg",
+    "inStock": true,
+    "description": "Soft chocolate sponge layered with whipped cream. Order a day ahead if you want a name written on it."
+  },
+  {
+    "id": 2,
+    "name": "Butter Cookies (250 g)",
+    "category": "Cookies",
+    "price": 180,
+    "image": "images/p02.jpg",
+    "inStock": true,
+    "description": "Crisp butter cookies with a hint of cardamom, packed fresh in a 250 g box."
+  },
+  {
+    "id": 3,
+    "name": "Plum Cake (500 g)",
+    "category": "Cakes",
+    "price": 320,
+    "image": "images/p03.jpg",
+    "inStock": false,
+    "description": "Rich fruit cake with raisins and nuts. Baked in small batches, so it sells out quickly."
+  },
+  {
+    "id": 4,
+    "name": "Milk Bread (400 g)",
+    "category": "Breads",
+    "price": 45,
+    "image": "images/p04.jpg",
+    "inStock": true,
+    "description": "Soft white loaf baked every morning. Good for toast and sandwiches."
+  },
+  {
+    "id": 5,
+    "name": "Whole Wheat Bread (400 g)",
+    "category": "Breads",
+    "price": 60,
+    "image": "images/p05.jpg",
+    "inStock": true,
+    "description": "A dense, slightly sweet whole wheat loaf that keeps well for a few days."
+  },
+  {
+    "id": 6,
+    "name": "Nankhatai (250 g)",
+    "category": "Cookies",
+    "price": 150,
+    "image": "images/p06.jpg",
+    "inStock": true,
+    "description": "Crumbly ghee cookies with cardamom, sold by the 250 g box."
+  },
+  {
+    "id": 7,
+    "name": "Veg Puff",
+    "category": "Snacks",
+    "price": 25,
+    "image": "images/p07.jpg",
+    "inStock": true,
+    "description": "Flaky pastry filled with spiced potato and peas. Best eaten warm."
+  },
+  {
+    "id": 8,
+    "name": "Paneer Puff",
+    "category": "Snacks",
+    "price": 35,
+    "image": "images/p08.jpg",
+    "inStock": true,
+    "description": "Flaky pastry filled with spiced paneer. Baked fresh through the day."
+  },
+  {
+    "id": 9,
+    "name": "Black Forest Cake (500 g)",
+    "category": "Cakes",
+    "price": 480,
+    "image": "images/p09.jpg",
+    "inStock": true,
+    "description": "Chocolate sponge with cherries and whipped cream. Order a day ahead for birthdays."
+  },
+  {
+    "id": 10,
+    "name": "Vanilla Cake (500 g)",
+    "category": "Cakes",
+    "price": 400,
+    "image": "images/p10.jpg",
+    "inStock": true,
+    "description": "Light vanilla sponge with soft cream icing. A good choice for small celebrations."
+  },
+  {
+    "id": 11,
+    "name": "Honey Cake (250 g)",
+    "category": "Cakes",
+    "price": 180,
+    "image": "images/p11.jpg",
+    "inStock": false,
+    "description": "Moist cake sweetened with honey. Baked in small batches, so it sells out early."
+  },
+  {
+    "id": 12,
+    "name": "Cupcakes (box of 6)",
+    "category": "Cakes",
+    "price": 240,
+    "image": "images/p12.jpg",
+    "inStock": true,
+    "description": "Six soft cupcakes with vanilla cream. Nice for gifts and small parties."
+  },
+  {
+    "id": 13,
+    "name": "Multigrain Bread (400 g)",
+    "category": "Breads",
+    "price": 70,
+    "image": "images/p13.jpg",
+    "inStock": true,
+    "description": "Soft loaf with oats and millets. No added colour."
+  },
+  {
+    "id": 14,
+    "name": "Burger Buns (pack of 4)",
+    "category": "Breads",
+    "price": 50,
+    "image": "images/p14.jpg",
+    "inStock": true,
+    "description": "Soft buns baked fresh every morning, ready for your burgers."
+  },
+  {
+    "id": 15,
+    "name": "Garlic Bread",
+    "category": "Breads",
+    "price": 90,
+    "image": "images/p15.jpg",
+    "inStock": true,
+    "description": "Crisp outside, soft inside, with butter and garlic. Best eaten warm."
+  },
+  {
+    "id": 16,
+    "name": "Jeera Biscuits (250 g)",
+    "category": "Cookies",
+    "price": 120,
+    "image": "images/p16.jpg",
+    "inStock": true,
+    "description": "Light salty biscuits with cumin. Goes well with evening tea."
+  },
+  {
+    "id": 17,
+    "name": "Coconut Cookies (250 g)",
+    "category": "Cookies",
+    "price": 160,
+    "image": "images/p17.jpg",
+    "inStock": true,
+    "description": "Crunchy cookies made with fresh grated coconut."
+  },
+  {
+    "id": 18,
+    "name": "Oats Cookies (250 g)",
+    "category": "Cookies",
+    "price": 190,
+    "image": "images/p18.jpg",
+    "inStock": false,
+    "description": "Crunchy oats cookies with jaggery. Made twice a week."
+  },
+  {
+    "id": 19,
+    "name": "Egg Puff",
+    "category": "Snacks",
+    "price": 30,
+    "image": "images/p19.jpg",
+    "inStock": true,
+    "description": "Flaky puff pastry with a spiced egg masala filling."
+  },
+  {
+    "id": 20,
+    "name": "Chicken Puff",
+    "category": "Snacks",
+    "price": 45,
+    "image": "images/p20.jpg",
+    "inStock": true,
+    "description": "Flaky puff pastry with a spiced chicken filling. Baked every afternoon."
+  },
+  {
+    "id": 21,
+    "name": "Mixture (250 g)",
+    "category": "Snacks",
+    "price": 90,
+    "image": "images/p21.jpg",
+    "inStock": true,
+    "description": "Crunchy savoury mixture made in our own kitchen."
+  },
+  {
+    "id": 22,
+    "name": "Banana Chips (250 g)",
+    "category": "Snacks",
+    "price": 110,
+    "image": "images/p22.jpg",
+    "inStock": true,
+    "description": "Crisp banana chips fried in coconut oil."
+  },
+  {
+    "id": 23,
+    "name": "Mysore Pak (250 g)",
+    "category": "Sweets",
+    "price": 220,
+    "image": "images/p23.jpg",
+    "inStock": true,
+    "description": "Rich ghee sweet that melts in the mouth. Packed fresh in a box."
+  },
+  {
+    "id": 24,
+    "name": "Rava Ladoo (250 g)",
+    "category": "Sweets",
+    "price": 140,
+    "image": "images/p24.jpg",
+    "inStock": true,
+    "description": "Traditional ladoo with ghee, cashew and cardamom."
+  }
+]

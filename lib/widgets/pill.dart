@@ -10,7 +10,7 @@ class Pill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = muted ? AppTheme.muted : AppTheme.ink;
+    final color = muted ? context.mutedColor : context.inkColor;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
       decoration: BoxDecoration(

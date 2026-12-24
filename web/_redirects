@@ -1,0 +1,4 @@
+# Any address that is not a real file gets index.html, so shared links such as
+# /product?id=8 and a page refresh work. Flutter then shows the right page,
+# or the custom 404 page.
+/*    /index.html   200
